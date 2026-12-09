@@ -7,21 +7,45 @@
 
         {{ $paginator := .Paginate $pages }}
         {{ range $paginator.Pages }}
-            <article class="content post home h-entry">
-                <h2 class="post-title p-name">
-                    <a href="{{ .RelPermalink }}" class="summary-title-link u-url">{{ (partial "utils/title.html" (dict "$" . "title" .LinkTitle)).htmlTitle }}</a>
-                </h2>
-                {{ if $.Site.Params.enablePostMetaInHome }}
-                    {{ partial "components/post-meta.html" (dict "$" . "isHome" true) }}
+            {{- $post := . -}}
+            {{- $cover := .Params.featuredImage | default .Params.cover -}}
+            {{- if and (not $cover) .Params.images -}}
+                {{- $cover = index .Params.images 0 -}}
+            {{- end -}}
+            {{- $coverURL := "" -}}
+            {{- with $cover -}}
+                {{- with $post.Resources.GetMatch . -}}
+                    {{- $coverURL = .RelPermalink -}}
+                {{- else -}}
+                    {{- if or (hasPrefix . "http://") (hasPrefix . "https://") (hasPrefix . "//") -}}
+                        {{- $coverURL = . -}}
+                    {{- else -}}
+                        {{- $coverURL = relURL (strings.TrimPrefix "/" .) -}}
+                    {{- end -}}
+                {{- end -}}
+            {{- end -}}
+            <article class="content post home h-entry{{ with $coverURL }} has-cover{{ end }}">
+                {{ with $coverURL }}
+                    <a href="{{ $post.RelPermalink }}" class="home-cover-link" aria-hidden="true" tabindex="-1">
+                        <img class="home-cover u-photo" src="{{ . }}" alt="" loading="lazy" decoding="async" />
+                    </a>
                 {{ end }}
-                <summary class="summary p-summary">
-                    {{ partial "utils/summary.html" . }}
-                </summary>
-                {{ if or .Truncated .Params.summary }}
-                    <div class="read-more-container">
-                        <a href="{{ .RelPermalink }}" class="read-more-link">{{ i18n "readMore" }} »</a>
-                    </div>
-                {{ end }}
+                <div class="home-post-body">
+                    <h2 class="post-title p-name">
+                        <a href="{{ .RelPermalink }}" class="summary-title-link u-url">{{ (partial "utils/title.html" (dict "$" . "title" .LinkTitle)).htmlTitle }}</a>
+                    </h2>
+                    {{ if $.Site.Params.enablePostMetaInHome }}
+                        {{ partial "components/post-meta.html" (dict "$" . "isHome" true) }}
+                    {{ end }}
+                    <summary class="summary p-summary">
+                        {{ partial "utils/summary.html" . }}
+                    </summary>
+                    {{ if or .Truncated .Params.summary }}
+                        <div class="read-more-container">
+                            <a href="{{ .RelPermalink }}" class="read-more-link">{{ i18n "readMore" }} »</a>
+                        </div>
+                    {{ end }}
+                </div>
             </article>
         {{ end }}
         {{ if or $paginator.HasPrev $paginator.HasNext }}
