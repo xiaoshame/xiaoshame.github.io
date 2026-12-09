@@ -21,7 +21,7 @@ article.content.post.home.has-cover {
     max-width: none;
     margin: 0;
     border: none;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     transition: transform 0.3s ease;
 }
@@ -63,9 +63,6 @@ article.content.post.home.has-cover {
         width: 100%;
         max-width: none;
         margin-top: 0;
-    }
-    .home-cover-link .home-cover {
-        aspect-ratio: 16 / 9;
     }
 }
 
