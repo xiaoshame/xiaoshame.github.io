@@ -5,7 +5,7 @@ lastmod : "2026-12-07T16:40:21+08:00"
 tags : ["快捷指令","iOS","自动化"] 
 categories : ["技术"]
 draft : false
-featuredImage : /images/posts/ios/Shortcuts/featuredImage.jpg
+featuredImage : /images/posts/ios/shortcuts/featuredImage.jpg
 summary : '介绍如何用大模型生成 iOS 快捷指令、签名并导入，并将信息显示在系统通知里'
 ---
 
